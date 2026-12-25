@@ -1,35 +1,69 @@
-import { FaGithub, FaInstagram, FaLinkedin } from "react-icons/fa";
+import { motion } from 'framer-motion';
+import { profile } from '../../data/profile';
+import { stageInputs } from '../stage/bus';
 
-const Home = () => {
-    return (
-        <section className="relative h-screen flex items-center justify-center bg-gradient-to-br from-blue-900 to-slate-900 text-white">
-            <div className="absolute inset-0">
-                <img
-                    src="https://images.pexels.com/photos/956999/milky-way-starry-sky-night-sky-star-956999.jpeg"
-                    alt="Background"
-                    className="w-full h-full object-cover opacity-60"
-                />
-            </div>
-            <div className="relative z-10 text-center px-4">
-                <div>
-                    <h1 className="text-5xl md:text-7xl font-bold mb-4">Rudr1gu <span className="text-3xl  md:text-5xl" ><i className='bx bx-code-alt'></i></span></h1>
-                </div>
-                <p className="text-xl md:text-2xl text-blue-200 mb-8">Software Engineer Analyst</p>
-                <div className="flex justify-center gap-4">
-                    <a href="https://github.com/rudr1gu" target="_blank" className="w-10 h-10 flex items-center justify-center rounded-full bg-gray-900 hover:bg-blue-800 transition">
-                        <FaGithub className="text-white text-lg" />
-                    </a>
-                    <a href="https://linkedin.com/in/rudr1gu" target="_blank" className="w-10 h-10 flex items-center justify-center rounded-full bg-gray-900 hover:bg-blue-800 transition">
-                        <FaLinkedin className="text-white text-lg" />
-                    </a>
-                    <a href="https://instagram.com/rudr1gu" target="_blank" className="w-10 h-10 flex items-center justify-center rounded-full bg-gray-900 hover:bg-blue-800 transition">
-                        <FaInstagram className="text-white text-lg" />
-                    </a>
-                </div>
-            </div>
-        </section>
+const [firstName, ...lastNames] = profile.name.split(' ');
 
-    )
-}
+const preview = (scene: string | null) => {
+  stageInputs.preview = scene;
+};
+
+/** Passar o mouse em uma skill remonta o desenho; o clique leva até ela */
+const Highlights = () => (
+  <ul className="highlights" onPointerLeave={() => preview(null)}>
+    {profile.highlights.map((item) => (
+      <li key={item.href}>
+        <a
+          href={item.href}
+          onPointerEnter={(event) => event.pointerType === 'mouse' && preview(item.scene)}
+          onFocus={(event) => event.currentTarget.matches(':focus-visible') && preview(item.scene)}
+          onBlur={() => preview(null)}
+          onClick={() => preview(null)}
+        >
+          {item.label}
+        </a>
+      </li>
+    ))}
+  </ul>
+);
+
+const Home = () => (
+  <section id="inicio" data-scene="inicio" className="home">
+    <h1 className="name">
+      <span className="block">{firstName}</span>
+      <span className="block">{lastNames.join(' ')}</span>
+    </h1>
+    <motion.div
+      className="home-text"
+      initial={{ opacity: 0, y: 18 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.8, delay: 0.5, ease: [0.2, 0.7, 0.2, 1] }}
+    >
+      <div>
+        <p className="subtitle lg:whitespace-nowrap">Backend Java com Kafka e AWS.</p>
+        <p className="mt-4 text-muted">
+          Sou engenheiro de software na Inmetrics, em uma mesa de projetos do Santander Brasil. Meu foco de evolução é
+          System Design.
+        </p>
+        <p className="mt-3 flex flex-wrap gap-x-7">
+          <a className="link" href={profile.links.linkedin} target="_blank" rel="noreferrer">
+            LinkedIn
+          </a>
+          <a className="link" href={profile.links.github} target="_blank" rel="noreferrer">
+            GitHub
+          </a>
+          <a className="link" href="#contato">
+            Falar comigo
+          </a>
+        </p>
+      </div>
+      <Highlights />
+    </motion.div>
+    <a href="#experiencia" className="scroll-cue note">
+      Role para seguir a história
+      <span aria-hidden="true" className="scroll-cue-line" />
+    </a>
+  </section>
+);
 
 export default Home;
