@@ -1,241 +1,107 @@
-# 💼 Portfólio Pessoal - Rudr1gu
+# Portfólio de Rodrigo Santos Silva
 
 [![GitHub followers](https://img.shields.io/github/followers/rudr1gu?style=social)](https://github.com/rudr1gu)
 [![GitHub stars](https://img.shields.io/github/stars/rudr1gu?style=social)](https://github.com/rudr1gu)
 
-Um portfólio pessoal moderno e responsivo construído com **React**, **TypeScript**, **Tailwind CSS** e **Vite**. Apresenta informações profissionais, habilidades técnicas, projetos destacados e formas de contato.
+Site no ar: [rudr1gu.vercel.app](https://rudr1gu.vercel.app)
 
-## 🎯 Sobre o Projeto
+Página única que conta minha evolução pelo scroll: da sustentação de sistemas em produção para uma mesa de projetos e,
+agora, System Design. O mesmo conjunto de linhas se transforma a cada parada: tópico do Kafka, servidores, Arquitetura
+Hexagonal, cluster Kubernetes, esteira de CI/CD e a arquitetura do projeto Conectados.
 
-Este é um portfólio pessoal de um **Software Engineer Analyst** que demonstra competências em desenvolvimento full-stack. A aplicação oferece uma experiência visual atraente com:
+Duas paradas são interativas:
 
-- ✨ Design moderno e responsivo
-- 🌙 Suporte a tema claro/escuro
-- 📱 Totalmente otimizado para dispositivos móveis
-- ⚡ Performance otimizada com Vite
-- 🎨 Animações suaves com Framer Motion
-- 🔒 Tipo-seguro com TypeScript
+- **Kafka:** publique um evento e veja em qual partição ele cai. O cálculo é o do particionador padrão do Kafka
+  (murmur2), conferido com os vetores de teste do projeto oficial.
+- **Kubernetes:** mude o número de réplicas ou derrube um pod e veja o cluster criar outro. É uma simulação no
+  navegador, sem servidor por trás.
 
-## 🚀 Tecnologias Utilizadas
+## Tecnologias
 
-### Frontend
-- **React** ^18.3.1 - Biblioteca JavaScript para construção de interfaces
-- **TypeScript** ^5.5.3 - Superset de JavaScript com tipagem estática
-- **Tailwind CSS** ^3.4.1 - Framework CSS utilitário
-- **Vite** ^5.4.2 - Build tool rápido
-- **Framer Motion** ^12.4.1 - Biblioteca de animações
-- **React Icons** ^5.4.0 - Conjunto de ícones React
-- **Lucide React** ^0.344.0 - Ícones minimalistas
+- **React 18** e **TypeScript**
+- **Vite 5**
+- **Tailwind CSS 3**, com as cores definidas em variáveis CSS
+- **Framer Motion** nas entradas de texto
+- **Canvas 2D** no desenho, sem biblioteca 3D
+- **Mona Sans** e **Monaspace Neon**, servidas pelo próprio site
 
-### DevOps & Build
-- **ESLint** ^9.9.1 - Linter para manter código consistente
-- **PostCSS** ^8.4.35 - Transformador de CSS
-- **Autoprefixer** ^10.4.18 - Adiciona prefixos de vendor ao CSS
+## Como rodar
 
-## 📁 Estrutura do Projeto
+Requer Node.js 18 ou superior.
 
-```
-src/
-├── components/
-│   ├── about/                 # Seção Sobre
-│   │   └── About.tsx
-│   │   └── modalabout/
-│   │       └── ModalAbout.tsx
-│   ├── contact/               # Seção Contato
-│   │   └── Contact.tsx
-│   ├── footer/                # Rodapé
-│   │   └── Footer.tsx
-│   ├── home/                  # Seção Hero/Início
-│   │   └── Home.tsx
-│   ├── navbar/                # Barra de Navegação
-│   │   └── Navbar.tsx
-│   ├── project/               # Seção Projetos
-│   │   ├── Project.tsx
-│   │   ├── Projects.ts        # Dados dos projetos
-│   │   └── projectcard/
-│   │       └── ProjectCard.tsx
-│   └── skill/                 # Seção Habilidades
-│       ├── Skill.tsx
-│       ├── skillsData.tsx     # Dados das habilidades
-│       └── skillcard/
-│           └── SkillCard.tsx
-├── context/
-│   └── ThemeContext.tsx       # Context para tema claro/escuro
-├── App.tsx                    # Componente raiz
-├── main.tsx                   # Ponto de entrada
-└── index.css                  # Estilos globais
-```
-
-## 🎨 Componentes Principais
-
-### 1. **Home (Hero Section)**
-- Apresentação visual impressionante com background dinâmico
-- Links para redes sociais (GitHub, LinkedIn, Instagram)
-- Gradiente atrativo com imagem de fundo
-
-### 2. **Navbar**
-- Navegação fixa e responsiva
-- Menu hambúrguer para dispositivos móveis
-- Botão de alternância de tema (claro/escuro)
-- Scroll suave entre seções
-
-### 3. **About (Sobre)**
-- Informações pessoais
-- Modal interativo para mais detalhes
-
-### 4. **Skill (Habilidades)**
-- Organizada em categorias:
-  - **Frontend**: TypeScript, ReactJS, Angular, Tailwind, Bootstrap
-  - **Backend**: Java, Spring Boot, Node.js, AdonisJS, PHP, Laravel
-  - **Banco de Dados**: MySQL, SQLite, PostgreSQL, Firebase, MongoDB
-  - **DevOps & Deploy**: Azure, Vercel, Render, Netlify
-
-### 5. **Project (Projetos)**
-Apresenta 6 projetos principais:
-
-- **Conectados** - Rede colaborativa com sistema gamificado (Angular, Node.js, MySQL, Azure, Vercel, PWA)
-- **Calculadora de Materiais Drywall** - Ferramenta de cálculo (HTML, CSS, JavaScript)
-- **Blog Pessoal** - Projeto de aprendizado com Spring Boot (Java, Spring Boot, React, Tailwind, Swagger, JUnit)
-- **AikiFome Delivery** - Projeto integrador com Scrum (Java, Spring Boot, React, Tailwind, Swagger, JUnit)
-- **Quiz Educativo** - Aplicação interativa para feira tecnológica (JavaScript, HTML, CSS)
-- **API Bing Maps** - Consulta de geolocalização com PWA (PWA, HTML, CSS, JavaScript)
-
-### 6. **Contact (Contato)**
-- Formulário de contato
-- Links de comunicação
-
-### 7. **Footer**
-- Informações finais
-- Links de navegação
-
-### 8. **Theme Context**
-- Sistema de tema claro/escuro
-- Persiste a preferência do usuário no localStorage
-- Aplicado globalmente em toda a aplicação
-
-## 🛠️ Configuração e Instalação
-
-### Pré-requisitos
-- Node.js 16.x ou superior
-- npm ou yarn
-
-### Instalação
-
-1. **Clone o repositório**
 ```bash
-git clone https://github.com/rudr1gu/portifolio-pessoal.git
+git clone https://github.com/rudr1gu/Portifolio.git
 cd Portifolio
-```
-
-2. **Instale as dependências**
-```bash
 npm install
-```
-
-3. **Execute o servidor de desenvolvimento**
-```bash
 npm run dev
 ```
 
-A aplicação estará disponível em `http://localhost:5173`
+O site abre em `http://localhost:5173`.
 
-## 📦 Scripts Disponíveis
+| Comando           | O que faz                     |
+| ----------------- | ----------------------------- |
+| `npm run dev`     | Servidor de desenvolvimento   |
+| `npm run build`   | Versão de produção em `dist/` |
+| `npm run preview` | Abre a versão de produção     |
+| `npm run lint`    | Verifica o código com ESLint  |
 
-| Comando | Descrição |
-|---------|-----------|
-| `npm run dev` | Inicia o servidor de desenvolvimento |
-| `npm run build` | Constrói a aplicação para produção |
-| `npm run lint` | Verifica erros de linting com ESLint |
-| `npm run preview` | Prévia da build de produção |
+## Onde mudar o conteúdo
 
-### Deploy no Vercel
+| Quero mudar                               | Arquivo                                        |
+| ----------------------------------------- | ---------------------------------------------- |
+| Nome, e-mail, links e skills da abertura  | `src/data/profile.ts`                          |
+| Emprego atual e cursos                    | `src/data/career.ts`                           |
+| Textos da experiência                     | `src/components/experience/Experience.tsx`     |
+| Textos de Kafka, AWS, Hexagonal e CI/CD   | `src/components/highlights/Highlights.tsx`     |
+| Textos e links do Conectados              | `src/data/architecture.ts`                     |
+| Projetos                                  | `src/data/projects.ts` e `public/projetos/`    |
+| Stack                                     | `src/data/stack.ts`                            |
+| Cores                                     | `src/index.css` (`:root` e `data-light=claro`) |
 
-```bash
-npm install -g vercel
-vercel
+O tempo de empresa, a marca de "hoje" nos cursos e o ano do rodapé são calculados pela data atual.
+
+## Estrutura
+
+```
+src/
+├── data/                  # Conteúdo do site
+├── utils/
+│   ├── dates.ts           # Datas e durações
+│   └── kafka.ts           # Partição de uma chave, igual ao Kafka
+└── components/
+    ├── stage/             # Desenho de fundo
+    │   ├── scenes.ts      # Roteiro: forma, ângulo e luz de cada cena
+    │   ├── engine.ts      # Liga o scroll às cenas e desenha
+    │   ├── segments.ts    # Conjunto de linhas usado por todas as formas
+    │   ├── bus.ts         # Troca de dados entre a página e o desenho
+    │   └── shapes/        # stream, system, hexagon, cluster, pipeline, services, layers, glyph
+    ├── step/              # Uma parada da história
+    ├── home/              # Abertura, com prévia das skills
+    ├── experience/        # Sustentação e mesa de projetos
+    ├── highlights/        # Hexagonal, Kafka, AWS e CI/CD, com as demonstrações
+    ├── architecture/      # System Design: projeto Conectados
+    ├── project/           # Outros projetos
+    ├── skill/             # Stack
+    ├── education/         # Formação
+    └── contact/           # Contato
 ```
 
-### Build para Produção
+### Como o desenho acompanha o texto
 
-```bash
-npm run build
-```
+Cada bloco de texto tem um `data-scene`. Quando ele chega ao centro da tela, a cena de mesmo nome em `scenes.ts` está
+completa. Entre dois blocos, o motor mistura as duas cenas conforme a posição do scroll.
 
-Os arquivos otimizados estarão na pasta `dist/`
+Para criar uma cena nova: adicione um item em `scenes.ts` e um `<Step scene="nome-da-cena">` na mesma ordem da página.
+Cada forma pode usar até 520 linhas (`SEGMENTS`) e precisa desenhar sempre a mesma quantidade.
 
-## 🎨 Personalizações
+## Acessibilidade
 
-### Tailwind CSS
-Configuração em `tailwind.config.js` para customizar cores, fonts e breakpoints.
+- Com "reduzir movimento" ativo no sistema, o desenho troca de cena sem animação.
+- O desenho é decorativo para leitores de tela. Tudo o que ele mostra também está no texto.
+- Menu, links, slider, formulário e botões funcionam pelo teclado.
 
-### Vite Config
-Arquivo `vite.config.ts` otimizado com:
-- Plugin React
-- Otimização de dependências (lucide-react excluído)
+## Contato
 
-### ESLint
-Configuração em `eslint.config.js` para manter consistência de código
-
-## 🔧 Desenvolvimento
-
-### Convenções de Código
-
-- **Componentes**: PascalCase (ex: `Home.tsx`)
-- **Arquivos de dados**: camelCase (ex: `skillsData.tsx`)
-- **Pastas**: lowercase (ex: `components/`)
-- **CSS**: Tailwind CSS classes
-- **TypeScript**: Tipagem forte em todos os componentes
-
-### Adicionar Novos Componentes
-
-1. Crie a pasta em `src/components/`
-2. Crie o arquivo `.tsx` com o componente
-3. Exporte como componente padrão
-4. Importe e use em `App.tsx` ou em outro componente
-
-## 📱 Responsividade
-
-A aplicação utiliza breakpoints do Tailwind CSS:
-- `md:` - 768px (tablets)
-- `lg:` - 1024px (desktops)
-- Mobile-first approach
-
-## 🌙 Tema Escuro/Claro
-
-Sistema implementado via React Context:
-- Detecta preferência do sistema
-- Permite alternância manual via botão
-- Persiste escolha do usuário
-- Aplicável globalmente com classe `dark`
-
-## 🔐 Segurança
-
-- TypeScript para tipagem segura
-- React em modo StrictMode
-- Sem dependências vulneráveis
-- Código otimizado e minificado em produção
-
-## 📊 Performance
-
-- Vite para build rápido
-- Lazy loading de componentes possível
-- Otimização de imagens
-- Code splitting automático
-
-## 🤝 Contribuições
-
-Este é um projeto pessoal, mas fique livre para fazer fork e adaptá-lo para seu próprio portfólio!
-
-## 📞 Contato
-
-- **GitHub**: [github.com/rudr1gu](https://github.com/rudr1gu)
-- **LinkedIn**: [linkedin.com/in/rudr1gu](https://linkedin.com/in/rudr1gu)
-- **Instagram**: [@rudr1gu](https://instagram.com/rudr1gu)
-
-## 📄 Licença
-
-Este projeto é de uso pessoal. Sinta-se livre para usar como inspiração para seu próprio portfólio.
-
----
-
-Desenvolvido com ❤️ por **Rudr1gu** - Software Engineer Analyst
+- [LinkedIn](https://www.linkedin.com/in/rudr1gu)
+- [GitHub](https://github.com/rudr1gu)
+- [Instagram](https://instagram.com/rudr1gu)
