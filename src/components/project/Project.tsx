@@ -1,52 +1,97 @@
-import { useEffect, useRef, useState } from "react";
-import ProjectCard from "./projectcard/ProjectCard";
-import projects from "./Projects";
-import { motion } from "framer-motion";
+import { useEffect, useRef, useState } from 'react';
+import { profile } from '../../data/profile';
+import { projects } from '../../data/projects';
+import Reveal from '../reveal/Reveal';
 
 const Project = () => {
-    const [isVisible, setIsVisible] = useState(false);
-    const ref = useRef(null);
+  const [active, setActive] = useState(0);
+  const items = useRef<(HTMLElement | null)[]>([]);
 
-    useEffect(() => {
-        const observer = new IntersectionObserver(
-            ([entries]) => setIsVisible(entries.isIntersecting),
-            {threshold: 0.4}
-        );
-
-        if (ref.current){
-            observer.observe(ref.current);
+  // O projeto que cruza o meio da tela define a imagem fixa ao lado
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) setActive(Number((entry.target as HTMLElement).dataset.index));
         }
-
-        return () => {
-            observer.disconnect();
-        };
-    }, []);
-
-    return (
-        <section ref={ref} id="project" className="py-20 px-4 bg-gray-200 dark:bg-gray-900">
-            <div className="max-w-5xl mx-auto text-center">
-                <h2 className="text-4xl font-bold text-gray-800 dark:text-white mb-12">Projetos em Destaque</h2>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-                    {projects.map((project, index) => (
-                        <motion.div
-                        key={index}
-                        initial={{ opacity: 0, y: 50 }}
-                        animate={isVisible ? { opacity: 1, y: 0 }: {}}
-                        transition={{ duration: 0.5, delay: index * 0.2 }}
-                        >
-                        <ProjectCard
-                            key={index}
-                            title={project.title}
-                            description={project.description}
-                            tags={project.tags}
-                            repo={project.repo}
-                        />
-                        </motion.div>
-                    ))}
-                </div>
-            </div>
-        </section>
+      },
+      { rootMargin: '-50% 0px -50% 0px' },
     );
+    items.current.forEach((item) => item && observer.observe(item));
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <section id="projetos" data-scene="projetos" aria-labelledby="projetos-titulo" className="projects">
+      <Reveal>
+        <h2 id="projetos-titulo" className="title">
+          Outros projetos
+        </h2>
+      </Reveal>
+
+      <div className="projects-grid">
+        <div>
+          {projects.map((project, index) => (
+            <article
+              key={project.id}
+              ref={(element) => {
+                items.current[index] = element;
+              }}
+              data-index={index}
+              className={`project ${active === index ? 'is-active' : ''}`}
+            >
+              <img
+                src={project.image}
+                alt={project.imageAlt}
+                width={1280}
+                height={800}
+                loading="lazy"
+                className="project-image md:hidden"
+              />
+              <h3 className="subtitle">{project.title}</h3>
+              <p className="mt-3">{project.description}</p>
+              <p className="note mt-4">{project.stack.join(', ')}</p>
+              <p className="mt-2 flex flex-wrap gap-x-7">
+                {project.links.map((link) => (
+                  <a
+                    key={link.href}
+                    className="link"
+                    href={link.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`${link.label} do projeto ${project.title}`}
+                  >
+                    {link.label}
+                  </a>
+                ))}
+              </p>
+            </article>
+          ))}
+        </div>
+        <div aria-hidden="true" className="hidden md:block">
+          <div className="project-stage">
+            {projects.map((project, index) => (
+              <img
+                key={project.id}
+                src={project.image}
+                alt=""
+                width={1280}
+                height={800}
+                loading="lazy"
+                className={`project-image ${active === index ? 'is-active' : ''}`}
+              />
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <p className="mt-4">
+        <a className="link" href={`${profile.links.github}?tab=repositories`} target="_blank" rel="noreferrer">
+          Ver todos os repositórios no GitHub
+        </a>
+      </p>
+    </section>
+  );
 };
 
 export default Project;

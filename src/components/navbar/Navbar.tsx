@@ -1,78 +1,47 @@
-import { useState, useEffect, useContext } from "react";
-import { FiMenu, FiMoon, FiSun, FiX } from "react-icons/fi";
-import { FaHome, FaUser, FaTools, FaProjectDiagram, FaEnvelope } from "react-icons/fa";
-import { ThemeContext } from "../../context/ThemeContext";
+import { profile } from '../../data/profile';
+import { useStageScene } from '../stage/useStageScene';
+
+const links = [
+  { href: '#experiencia', label: 'Experiência', scenes: ['sustentacao', 'mesa', 'hexagonal'] },
+  { href: '#kafka', label: 'Kafka', scenes: ['kafka'] },
+  { href: '#aws', label: 'AWS', scenes: ['nuvem'] },
+  { href: '#system-design', label: 'System Design', scenes: ['arquitetura', 'fluxo'] },
+  { href: '#projetos', label: 'Projetos', scenes: ['projetos'], always: true },
+  { href: '#contato', label: 'Contato', scenes: ['contato'], always: true },
+];
 
 const Navbar = () => {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [menuOpen, setMenuOpen] = useState(false);
-
-  const themeContext = useContext(ThemeContext);
-  if (!themeContext) return null;
-  const { toggleTheme } = themeContext;
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > window.innerHeight * 0.2);
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
-
-  const scrollToSection = (id: string) => {
-    const section = document.getElementById(id);
-    if (section) {
-      section.scrollIntoView({ behavior: "smooth", block: "start" });
-      setMenuOpen(false);
-    }
-  };
+  const scene = useStageScene();
 
   return (
-    <nav
-      className={`fixed top-0 left-0 w-full flex justify-around items-center py-4 px-8 transition-all duration-300 z-50 ${isScrolled ? "bg-gray-900 shadow-md" : "bg-transparent backdrop-blur-lg"
-        }`}
-    >
-      <h1 className="text-2xl font-bold text-white flex items-center cursor-pointer" onClick={() => scrollToSection("home")}>
-        <i className="bx bx-code-alt text-3xl mr-2"></i> Rudr1gu
-      </h1>
-      <div className="md:hidden">
-        <button onClick={() => setMenuOpen(!menuOpen)} className="text-white text-3xl">
-          {menuOpen ? <FiX /> : <FiMenu />}
-        </button>
-      </div>
-      <div
-        className={`absolute md:static top-16 left-0 w-full md:w-auto bg-gray-900 md:bg-transparent flex flex-col md:flex-row items-center gap-6 p-6 md:p-0 md:gap-6 text-lg transition-all duration-300 ${menuOpen ? "block" : "hidden md:flex"
-          }`}
-      >
-        <button onClick={() => scrollToSection("home")} className="text-white flex items-center gap-2 hover:text-gray-300 transition-all hover:-translate-y-1">
-          <FaHome /> Início
-        </button>
-        <button onClick={() => scrollToSection("about")} className="text-white flex items-center gap-2 hover:text-gray-300 transition-all hover:-translate-y-1">
-          <FaUser /> Sobre
-        </button>
-        <button onClick={() => scrollToSection("skill")} className="text-white flex items-center gap-2 hover:text-gray-300 transition-all hover:-translate-y-1">
-          <FaTools /> Skills
-        </button>
-        <button onClick={() => scrollToSection("project")} className="text-white flex items-center gap-2 hover:text-gray-300 transition-all hover:-translate-y-1">
-          <FaProjectDiagram /> Projetos
-        </button>
-        <button onClick={() => scrollToSection("contact")} className="text-white flex items-center gap-2 hover:text-gray-300 transition-all hover:-translate-y-1">
-          <FaEnvelope /> Contato
-        </button>
-        <button
-        onClick={toggleTheme}
-        className="relative flex items-center justify-center w-12 h-12 rounded-full transition-all duration-300 hover:bg-gray-700 dark:hover:bg-gray-600 text-white  shadow-md"
-      >
-        <span className="absolute transform transition-all duration-300 scale-100 dark:scale-0">
-          <FiSun size={22} />
-        </span>
-        <span className="absolute transform transition-all duration-300 scale-0 dark:scale-100">
-          <FiMoon size={22} />
-        </span>
-      </button>
-      </div>
-    </nav>
+    <header className="topbar fixed inset-x-0 top-0 z-20 pb-6">
+      <nav aria-label="Principal" className="flex items-center justify-between px-5 md:px-8">
+        <a href="#inicio" className="flex min-h-11 items-center gap-2 py-4 font-semibold">
+          <svg viewBox="0 0 24 24" className="h-6 w-6 fill-accent" aria-hidden="true">
+            <path d="m7.375 16.781 1.25-1.562L4.601 12l4.024-3.219-1.25-1.562-5 4a1 1 0 0 0 0 1.562l5 4zm9.25-9.562-1.25 1.562L19.399 12l-4.024 3.219 1.25 1.562 5-4a1 1 0 0 0 0-1.562l-5-4zm-1.649-4.003-4 18-1.953-.434 4-18z" />
+          </svg>
+          {profile.handle}
+        </a>
+        <ul className="flex gap-5 text-base md:gap-8">
+          {links.map((link) => {
+            const active = link.scenes.some((prefix) => scene.startsWith(prefix));
+            return (
+              <li key={link.href} className={link.always ? '' : 'hidden md:block'}>
+                <a
+                  href={link.href}
+                  aria-current={active ? 'true' : undefined}
+                  className={`flex min-h-11 items-center transition-colors hover:text-accent ${
+                    active ? 'text-accent' : 'text-fg'
+                  }`}
+                >
+                  {link.label}
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
+    </header>
   );
 };
 
